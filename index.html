@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HomeMade</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1b1b1b;
+      --primary-light: #73573F;
+      --secondary: #4e4545;
+      --background: #7a5c3c;
+      --text: #000000;
+      --shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    body {
+      margin: 0;
+      font-family: "Garamond", sans-serif;
+      background-color: var(--background);
+      color: var(--text);
+    }
+
+    header {
+      background-color: var(--background);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo-container img {
+      height: 50px;
+      border-radius: 8px;
+    }
+
+    header h1 {
+      font-family: "Playfair Display", serif;
+      font-size: 1.8em;
+      color: var(--primary);
+      margin: 20;
+    }
+
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .hero {
+      background: url('545dbb8a-5993-4b67-964a-a33f9280d6a3.jpg') center/cover;
+      color: #44463f;
+      text-align: center;
+      padding: 120px 20px;
+      position: relative;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-color: #f5ebdcb3;
+    }
+
+    .hero h2 {
+      position: relative;
+      font-size: 2.5em;
+      color: var(--text);
+    }
+
+    .hero p {
+      position: relative;
+      font-size: 1.2em;
+      color: var(--text);
+      max-width: 600px;
+      margin: 15px auto;
+    }
+
+    .btn {
+      position: relative;
+      background-color: var(--primary);
+      color: rgb(201, 199, 199);
+      padding: 12px 25px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background-color: var(--primary-light);
+    }
+
+    section {
+      padding: 60px 80px;
+      background-color: #73573F;
+    }
+
+    .section-title {
+      text-align: center;
+      color: var(--primary);
+      font-size: 2rem;
+      margin-bottom: 40px;
+      font-family: "Playfair Display", serif;
+    }
+
+    .menu {
+      background-color: var(--background);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .prato {
+      background-color: #f5ebdcb3;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .prato img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+
+    .prato h3 {
+      margin: 15px 0 8px;
+      color: var(--primary);
+    }
+
+    .prato p {
+      font-weight: bold;
+      color: var(--secondary);
+    }
+
+    /* Curiosidades */
+    .curiosidades-section {
+      background-color: #997c5e;
+      padding: 60px 80px;
+      margin: 50px 0;
+    }
+
+    .curiosidades-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 50px;
+      margin-top: 30px;
+    }
+
+    .curiosidade-card {
+      background: var(--background);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s;
+    }
+
+    .curiosidade-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .curiosidade-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+
+    .curiosidade-card h3 {
+      font-size: 1.4rem;
+      color: var(--primary);
+      margin: 15px 10px 10px;
+    }
+
+    .curiosidade-card p {
+      color: var(--text);
+      padding: 0 10px 15px;
+      line-height: 1.6;
+    }
+
+    .localizacao {
+      background-color: #997c5e;
+      text-align: center;
+    }
+
+    footer {
+      background-color: #E0C7A8;
+      text-align: center;
+      padding: 30px;
+      color: var(--text);
+    }
+
+    .contact-info {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
+      margin-top: 15px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Modais */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .modal {
+      background: #997c5e;
+      padding: 30px;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 500px;
+    }
+
+    .close-modal {
+      float: right;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin: 15px 0;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #000000;
+      border-radius: 5px;
+    }
+
+    .submit-btn {
+      background: var(--primary);
+      color: rgb(0, 0, 0);
+      border: none;
+      padding: 12px;
+      width: 100%;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* Carrinho */
+    .cart-count {
+      background: #916d5d;
+      color: rgb(0, 0, 0);
+      font-size: 0.8rem;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 5px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 15px;
+    }
+
+    .header-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--secondary);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Responsivo */
+    @media (max-width: 768px) {
+      header {
+        padding: 15px;
+      }
+      nav a {
+        margin: 0 10px;
+        font-size: 0.9rem;
+      }
+      section {
+        padding: 40px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- TODO: mantenha todo o corpo HTML igual ao seu original (cabeçalho, seções, modais, etc.). -->
+  <!-- Vou repetir as partes importantes do body com os ids esperados pelo JS. -->
+
+  <header>
+    <div class="logo-container">
+      <alt="HomeMade">
+      <h1>HOMEMADE</h1>
+    </div>
+    <div class="header-actions">
+      <div class="header-btn" id="openModal"><i class="fas fa-user"></i></div>
+      <div class="header-btn" id="openCart">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </div>
+    </div>
+  </header>
+
+  <nav style="text-align: center; padding: 10px 0; background: white; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+    <a href="#produtos">Produtos</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#curiosidades">Curiosidades</a>
+    <a href="#contato">Contato</a>
+  </nav>
+
+  <section class="hero">
+    <h2>Comida com sabor de lar</h2>
+    <p>Feita com carinho e ingredientes frescos da nossa região</p>
+    <a href="#produtos" class="btn">Conheça nossos produtos</a>
+  </section>
+
+  <section id="produtos" class="menu-section">
+    <h2 class="section-title">Nossos Produtos</h2>
+    <div class="menu" id="productsGrid"></div>
+  </section>
+
+  <!-- resto do HTML (sobre, curiosidades, contato, modais) - mantenha igual ao original -->
+
+  <!-- (copie todo o HTML das partes finais: footer, botao whatsapp, modais etc) -->
+
+  <!-- SCRIPTS -->
+
+  <section id="sobre" class="localizacao">
+    <h2 class="section-title">Sobre Nós</h2>
+    <p>Fundada em 2024, HOMEMADE nasceu do sonho de Marilene em compartilhar os sabores autênticos da sua infância na fazenda.</p>
+    <p style="margin-top: 15px;">Trabalhamos com pequenos produtores locais para garantir a qualidade e frescor de cada ingrediente.</p>
+    <p>Já o nosso gado é tratado adequadamente com especialistas, resultando 45L por dia, fornecendo a fonte de matéria prima para os produtos à venda.</p>
+<div class="curiosidades-grid">
+      <div class="curiosidade-card">
+        <img src="princesa.jpg" alt="PRINCESA">
+        <h3>PRINCESA</h3>
+      </div>
+      <div class="curiosidade-card">
+        <img src="estrelinha.jpg" alt="ESTRELINHA">
+        <h3>ESTRELINHA</h3>
+      </div>
+      <div class="curiosidade-card">
+        <img src="rainha.jpg" alt="RAINHA">
+        <h3>RAINHA</h3>
+      </div>  
+<div class="curiosidade-card">
+        <img src="sara.jpg" alt="SARA">
+        <h3>SARA</h3>
+      </div>
+<div class="curiosidade-card">
+        <img src="doce.jpg" alt="doce">
+        <h3>DOCE DE LEITE</h3>
+      </div>
+<div class="curiosidade-card">
+        <img src="doce 2.jpg" alt="doce 2">
+        <h3>DOCE DE LEITE</h3>
+      </div>
+<div class="curiosidade-card">
+        <img src="doce 3.jpg" alt="doce 3">
+        <h3>DOCE DE LEITE</h3>
+      </div>
+<div class="curiosidade-card">
+        <img src="78ecc965-7b20-4460-b382-064a7924a5c9.jpg" alt="TAMARINDO">
+        <h3>PÉ DE TAMARINDO</h3>
+      </div>
+<div class="curiosidade-card">
+        <img src="545dbb8a-5993-4b67-964a-a33f9280d6a3.jpg" alt="TAMARINDO">
+        <h3>SÍTIO</h3>
+      </div>
+<div class="curiosidade-card">
+        <img src="d2df3b9b-95cb-447e-88dc-84b3a54ed83e.jpg" alt="TAMARINDO">
+        <h3>SÍTIO</h3>
+      </div>
+<div class="curiosidade-card">
+        <img src="194e9aed-2408-475c-ab43-ffd6967ed2c4.jpg" alt="TAMARINDO">
+        <h3>SÍTIO</h3>
+      </div>
+<div class="curiosidade-card">
+        <img src="35186562-2ca9-4bdf-a4a7-c004e9684837.jpg" alt="TAMARINDO">
+        <h3>SÍTIO</h3>
+      </div>
+    </section>
+
+  <!-- Nova seção: Curiosidades -->
+  <section id="curiosidades" class="curiosidades-section">
+    <h2 class="section-title">Curiosidades</h2>
+    <div class="curiosidades-grid">
+      <div class="curiosidade-card">
+        <img src="da3e7a1d-bce8-4ace-b33b-cac6ceb978c3.jpg" alt="Queijo Minas">
+        <h3>POR QUE O QUEIJO MINAS É TÃO FRESCO?</h3>
+        <p>O Queijo Minas Frescal é feito com leite integral e coalhado natural, sem prensagem. Isso mantém sua textura úmida e macia, ideal para o dia a dia.</p>
+      </div>
+      <div class="curiosidade-card">
+        <img src="0aca9304-abf4-4cd3-829f-215ae94853dd.jpg" alt="Doce de Leite">
+        <h3>O SEGREDO DO DOCE DE LEITE CREMOSO</h3>
+        <p>Cozido lentamente em panela de aluminio, nosso doce de leite ganha cremosidade e sabor intenso, sem adição de conservantes ou corantes.</p>
+      </div>
+      <div class="curiosidade-card">
+        <img src="78ecc965-7b20-4460-b382-064a7924a5c9.jpg" alt="Tamarindo">
+        <h3>TAMARINDO: A FRUTA DA SAÚDE</h3>
+        <p>Sua polpa ácida e levemente adocicada é usada em pratos salgados, doces, sucos e molhos. Além do sabor marcante, é rico em vitamina C, fibras e minerais, trazendo benefícios para a digestão e a imunidade. A árvore também é valorizada por sua sombra e madeira resistente.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato" class="localizacao">
+    <h2 class="section-title">Onde Estamos</h2>
+    <p><strong>Rua Piauí, 3376 – Vila Sônia, Guará – SP</strong></p>
+    <a href="https://wa.me/5516982180373" target="_blank" class="btn">
+      <i class="fab fa-whatsapp"></i> Fale conosco pelo WhatsApp
+    </a>
+    <div style="margin-top: 30px; border-radius: 15px; overflow: hidden; box-shadow: var(--shadow);">
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3465.5454538639883!2d-47.81287792510079!3d-20.46040998105049!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ba41de77c5a757%3A0x1f1e73af5e521baa!2zU8OtdGlvIEJvYSBlc3BlcmFuw6dh!5e1!3m2!1spt-BR!2sbr!4v1761262057442!5m2!1spt-BR!2sbr" 
+        width="100%" 
+        height="400" 
+        style="border:0;" 
+        allowfullscreen="" 
+        loading="lazy">
+      </iframe>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 HOMEMADE — Produtos artesanais com amor</p>
+    <div class="contact-info">
+      <div class="contact-item">
+        <i class="fas fa-map-marker-alt"></i>
+        <span>Rua Piauí, 3376 – Vila Sônia, Guará – SP</span>
+      </div>
+      <div class="contact-item">
+        <i class="fab fa-whatsapp"></i>
+        <a href="https://wa.me/5516982180373" target="_blank" style="color: inherit; text-decoration: none;">
+          (16) 98218-0373
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botão flutuante do WhatsApp -->
+  <a href="https://wa.me/5516982180373" target="_blank"
+     style="position: fixed; bottom: 20px; right: 20px; z-index: 1000; width: 60px; height: 60px; background: #25D366; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4); font-size: 28px; text-decoration: none;">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+ 
+    // ---------- Modais ----------
+<div class="modal-overlay" id="authModal">
+    <div class="modal">
+      <span class="close-modal" id="closeAuthModal">&times;</span>
+      <h3>Login</h3>
+      <form id="loginForm">
+        <div class="form-group">
+          <label>E-mail</label>
+          <input type="email" id="loginEmail" required>
+        </div>
+        <div class="form-group">
+          <label>Senha</label>
+          <input type="password" id="loginPassword" required minlength="6">
+        </div>
+        <button type="submit" class="submit-btn">Entrar</button>
+      </form>
+      <p style="text-align: center; margin-top: 15px;">
+        Não tem conta? <a href="#" id="switchToRegister" style="color: var(--primary);">Cadastre-se</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="registerModal">
+    <div class="modal">
+      <span class="close-modal" id="closeRegisterModal">&times;</span>
+      <h3>Cadastro</h3>
+      <form id="registerForm">
+        <div class="form-group">
+          <label>Nome Completo</label>
+          <input type="text" id="registerName" required>
+        </div>
+        <div class="form-group">
+          <label>E-mail</label>
+          <input type="email" id="registerEmail" required>
+        </div>
+        <div class="form-group">
+          <label>Senha</label>
+          <input type="password" id="registerPassword" required minlength="6">
+        </div>
+        <div class="form-group">
+          <label>Confirmar Senha</label>
+          <input type="password" id="registerConfirmPassword" required minlength="6">
+        </div>
+        <button type="submit" class="submit-btn">Cadastrar</button>
+      </form>
+      <p style="text-align: center; margin-top: 15px;">
+        Já tem conta? <a href="#" id="switchToLogin" style="color: var(--primary);">Faça login</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="cartModal">
+    <div class="modal">
+      <span class="close-modal" id="closeCart">&times;</span>
+      <h3>Seu Carrinho</h3>
+      <div id="cartItems">Seu carrinho está vazio.</div>
+      <div id="cartTotal" style="margin: 15px 0; font-weight: bold; color: var(--primary);">Total: R$ 0,00</div>
+      <button class="submit-btn" id="checkoutBtn" disabled>Finalizar Compra</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal">
+      <span class="close-modal" id="closeCheckout">&times;</span>
+      <h3>Forma de Pagamento</h3>
+      <form id="paymentForm">
+        <label><input type="radio" name="payment" value="pix" checked> PIX</label><br>
+        <label><input type="radio" name="payment" value="boleto"> Boleto</label><br>
+        <label><input type="radio" name="payment" value="credit"> Cartão de Crédito</label><br>
+        <button type="submit" class="submit-btn">Confirmar Pedido</button>
+      </form>
+    </div>
+  </div>
+
+
+  <script>
+    // ---------- Produtos (mantive o array estático) ----------
+    const PRODUCTS = [
+      { id: 1, name: "Queijo Minas Fresco - 1Kg", price: 35.00, img: "vista-frontal-delicioso-queijo-fresco.jpg" },
+      { id: 2, name: "Doce de Leite - 500g", price: 15.00, img: "delicioso-conceito-de-jarra-de-doce-de-leite.jpg" },
+      { id: 3, name: "Polpa de Tamarindo - 500g", price: 10.00, img: "tamarindo-maduro-doce-e-fresco-na-superficie-escura.jpg" }
+    ];
+
+    // ---------- Funções API ----------
+    async function apiFetch(path, body) {
+      const res = await fetch('api/' + path, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      return res.json();
+    }
+
+    // Registro
+    async function registerUser(name, email, password) {
+      return await apiFetch('register.php', { name, email, password });
+    }
+
+    // Login
+    async function loginUser(email, password) {
+      return await apiFetch('login.php', { email, password });
+    }
+
+    // Cart: actions = add|get|clear  (body must include userId)
+    async function cartAction(action, userId, item) {
+      const body = { action, userId };
+      if (item) body.item = item;
+      return await apiFetch('cart.php', body);
+    }
+
+    // Enviar pedido
+    async function enviarPedido(userId, payment) {
+      return await apiFetch('pedido.php', { userId, payment });
+    }
+
+    // ---------- Render produtos ----------
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      grid.innerHTML = PRODUCTS.map(p => `
+        <div class="prato">
+          <img src="${p.img}" alt="${p.name}">
+          <h3>${p.name}</h3>
+          <p>R$ ${p.price.toFixed(2).replace('.', ',')}</p>
+          <button class="btn add-to-cart" data-id="${p.id}">Adicionar</button>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.add-to-cart').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const user = JSON.parse(localStorage.getItem('caseirinhos_current_user'));
+          if (!user) {
+            alert('Faça login para adicionar ao carrinho.');
+            document.getElementById('authModal').style.display = 'flex';
+            return;
+          }
+          const id = parseInt(btn.dataset.id);
+          await addToCart(id, user.id);
+        });
+      });
+    }
+
+    async function addToCart(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+      const user = JSON.parse(localStorage.getItem('caseirinhos_current_user'));
+      const item = { name: product.name, quantity: 1, price: product.price };
+      const res = await cartAction('add', user.id, item);
+      if (res.success) {
+        updateCartUI();
+        alert(`${product.name} adicionado ao carrinho!`);
+      } else {
+        alert('Erro ao adicionar ao carrinho.');
+      }
+    }
+
+    async function updateCartUI() {
+      const user = JSON.parse(localStorage.getItem('caseirinhos_current_user'));
+      const cartCountEl = document.getElementById('cartCount');
+      if (!user) {
+        cartCountEl.textContent = '0';
+        document.getElementById('cartItems').innerHTML = 'Seu carrinho está vazio.';
+        document.getElementById('cartTotal').textContent = 'Total: R$ 0,00';
+        document.getElementById('checkoutBtn').disabled = true;
+        return;
+      }
+
+      const res = await cartAction('get', user.id);
+      if (!res.success) {
+        cartCountEl.textContent = '0';
+        return;
+      }
+      const items = res.items || [];
+      const total = res.total || 0;
+      const count = items.reduce((s, i) => s + i.quantity, 0);
+      cartCountEl.textContent = count;
+
+      const itemsEl = document.getElementById('cartItems');
+      const totalEl = document.getElementById('cartTotal');
+      const checkoutBtn = document.getElementById('checkoutBtn');
+
+      if (items.length === 0) {
+        itemsEl.innerHTML = 'Seu carrinho está vazio.';
+        totalEl.textContent = 'Total: R$ 0,00';
+        checkoutBtn.disabled = true;
+      } else {
+        let html = '';
+        items.forEach(item => {
+          const itemTotal = (item.price * item.quantity);
+          html += `<p>${item.name} x${item.quantity} — R$ ${itemTotal.toFixed(2).replace('.', ',')}</p>`;
+        });
+        itemsEl.innerHTML = html;
+        totalEl.textContent = `Total: R$ ${total.toFixed(2).replace('.', ',')}`;
+        checkoutBtn.disabled = false;
+      }
+    }
+
+
+    document.getElementById('openModal').addEventListener('click', () => document.getElementById('authModal').style.display = 'flex');
+    document.getElementById('openCart').addEventListener('click', async () => {
+      const user = JSON.parse(localStorage.getItem('caseirinhos_current_user'));
+      if (!user) {
+        alert('Faça login para ver seu carrinho.');
+        document.getElementById('authModal').style.display = 'flex';
+        return;
+      }
+      await updateCartUI();
+      document.getElementById('cartModal').style.display = 'flex';
+    });
+
+    ['closeAuthModal', 'closeRegisterModal', 'closeCart', 'closeCheckout'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('click', () => document.querySelectorAll('.modal-overlay').forEach(m => m.style.display = 'none'));
+    });
+
+    window.addEventListener('click', (e) => {
+      if (e.target.classList.contains('modal-overlay')) e.target.style.display = 'none';
+    });
+
+    // ---------- Login / Cadastro (forms) ----------
+    document.getElementById('loginForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value;
+      const pass = document.getElementById('loginPassword').value;
+
+      const res = await loginUser(email, pass);
+      if (res.success) {
+        localStorage.setItem('caseirinhos_current_user', JSON.stringify(res.user));
+        alert('Login realizado!');
+        document.getElementById('authModal').style.display = 'none';
+        updateCartUI();
+      } else {
+        alert(res.error || 'Erro no login');
+      }
+    });
+
+    document.getElementById('registerForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const name = document.getElementById('registerName').value;
+      const email = document.getElementById('registerEmail').value;
+      const pass = document.getElementById('registerPassword').value;
+      const confirm = document.getElementById('registerConfirmPassword').value;
+      if (pass !== confirm || pass.length < 6) {
+        alert('Verifique sua senha.');
+        return;
+      }
+      const res = await registerUser(name, email, pass);
+      if (res.success) {
+        alert('Cadastro realizado! Faça login agora.');
+        document.getElementById('registerModal').style.display = 'none';
+      } else {
+        alert(res.error || 'Erro no cadastro');
+      }
+    });
+
+    document.getElementById('switchToRegister').addEventListener('click', () => {
+      document.getElementById('authModal').style.display = 'none';
+      document.getElementById('registerModal').style.display = 'flex';
+    });
+
+    document.getElementById('switchToLogin').addEventListener('click', () => {
+      document.getElementById('registerModal').style.display = 'none';
+      document.getElementById('authModal').style.display = 'flex';
+    });
+
+    // ---------- Checkout ----------
+    document.getElementById('checkoutBtn').addEventListener('click', () => {
+      document.getElementById('cartModal').style.display = 'none';
+      document.getElementById('checkoutModal').style.display = 'flex';
+    });
+
+    document.getElementById('paymentForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const user = JSON.parse(localStorage.getItem('caseirinhos_current_user'));
+      if (!user) {
+        alert('Faça login para continuar.');
+        return;
+      }
+      const payment = document.querySelector('input[name="payment"]:checked').value;
+      const res = await enviarPedido(user.id, payment);
+      if (res.success) {
+        // limpa carrinho no servidor
+        await cartAction('clear', user.id);
+        updateCartUI();
+        alert('Pedido confirmado! Pedido ID: ' + res.pedidoId);
+        document.getElementById('checkoutModal').style.display = 'none';
+      } else {
+        alert(res.error || 'Erro ao enviar pedido');
+      }
+    });
+
+    // ---------- Inicialização ----------
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProducts();
+      updateCartUI();
+    });
+  </script>
+</body>
+</html>
